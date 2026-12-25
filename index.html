@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weihnachtslieder</title>
+<meta name="claude:search" content="A Christmas songbook page in German and Swiss German with lyrics only, no chords. Tap a title to jump to a song and make the text larger or smaller. A snowy little town at night sits above clean, large verses. Prints compactly on A4. Also: carol sheet, sing-along, Liederheft, Liedtexte.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Grandstander:wght@700&display=swap">
+<style>
+:root{color-scheme:light dark;--snow:light-dark(#fff,#14233a);--ink:light-dark(#17243a,#f1f4f8);--berry:light-dark(#b3203a,#ff9aa5);--line:light-dark(#d5dce6,#34476340);--size:1}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:68px;overflow-anchor:none;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--snow);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
+h1,h2{font-family:Grandstander,"Trebuchet MS",sans-serif;font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
+a:focus-visible,button:focus-visible{outline:3px solid var(--berry);outline-offset:2px}
+
+header{background:linear-gradient(#1d2f5c,#5b5a92);color:#fff;text-align:center}
+h1{font-size:clamp(34px,9vw,52px);padding:28px 16px 0}
+header svg{display:block;width:100%;height:clamp(150px,30vw,300px)}
+
+main,.toc{max-width:920px;margin:auto;padding-inline:16px}
+.toc{list-style:none;margin-block:8px 20px}
+.toc a{display:flex;align-items:center;min-height:48px;color:inherit;font-size:19px;font-weight:700;text-decoration:none;border-bottom:1px solid var(--line)}
+.toc a:hover{color:var(--berry)}
+
+.bar{position:sticky;top:0;z-index:1;background:var(--snow);border-block:1px solid var(--line)}
+.bar div{display:flex;align-items:center;gap:8px;max-width:920px;margin:auto;padding:4px 16px}
+.bar a,.bar button{display:grid;place-items:center;min-width:48px;height:44px;padding:0 10px;border:0;border-radius:8px;background:none;color:inherit;font:700 17px/1 "Atkinson Hyperlegible",Verdana,sans-serif;text-decoration:none;cursor:pointer}
+.bar a{margin:0 auto 0 -10px}
+.bar #bigger{font-size:23px}
+.bar button:disabled{opacity:.35;cursor:default}
+[hidden]{display:none!important}
+
+article{padding-block:36px;border-bottom:1px solid var(--line)}
+article:last-child{border:0;padding-bottom:80px}
+h2{font-size:clamp(28px,7.5vw,40px)}
+article ol{list-style:none;counter-reset:v;margin:22px 0 0;padding:0;display:grid;gap:1.4em 40px;font-size:calc(clamp(18px,5vw,22px)*var(--size))}
+article li{counter-increment:v;position:relative;padding-left:1.35em}
+article li::before{content:counter(v);position:absolute;left:0;color:var(--berry);font-weight:700}
+@media(min-width:720px){article ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Druck: schwarz auf weiss, kein Lied wird über zwei Seiten getrennt */
+@media print{
+  @page{size:A4;margin:13mm 15mm}
+  :root,:root[data-theme]{color-scheme:light;--snow:#fff;--ink:#000;--berry:#000;--line:#999}
+  body{font-size:13pt}
+  header{background:none;color:#000;text-align:left}
+  header svg,.toc,.bar{display:none}
+  h1{font-size:25pt;padding:0}
+  main{max-width:none;padding:0}
+  article,article:last-child{padding:5mm 0;break-inside:avoid}
+  h2{font-size:18pt}
+  article ol{font-size:13pt;line-height:1.35;margin-top:3mm;gap:4mm 5mm;grid-template-columns:repeat(2,minmax(0,1fr))}
+  article li{break-inside:avoid;padding-left:1.15em}
+}
+</style>
+</head>
+<body id="top">
+<header>
+  <h1>Weihnachtslieder</h1>
+  <svg viewBox="0 0 900 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <g id="h"><path fill="#fff" d="M-8 0 45-58 98 0 90 7 45-42 0 7z"/></g>
+      <path id="w" fill="#ffe2a0" d="M0 0h13v20H0z"/>
+    </defs>
+    <g fill="#fff"><circle cx="232" cy="52" r="3"/><circle cx="318" cy="98" r="2"/><circle cx="352" cy="26" r="2.5"/><circle cx="548" cy="44" r="2"/><circle cx="610" cy="88" r="3"/><circle cx="690" cy="34" r="2.5"/><circle cx="120" cy="90" r="2.5"/><circle cx="60" cy="36" r="2"/><circle cx="790" cy="92" r="2.5"/><circle cx="850" cy="40" r="3"/>
+      <path d="M590 22l5 13 13 5-13 5-5 13-5-13-13-5 13-5z"/></g>
+    <path fill="#8583b2" d="M0 215Q120 120 260 190T520 165 760 180 900 140V300H0z"/>
+    <!-- Kirche -->
+    <path fill="#2a3158" d="M418 130h54v130h-54z"/><path fill="#202648" d="M453 130h19v130h-19z"/>
+    <path fill="#b3203a" d="M410 132 445 38 480 132z"/><path fill="#8b172d" d="M445 38 480 132H456z"/>
+    <path stroke="#fff" stroke-width="3" d="M445 40V18M438 26h14"/><circle cx="440" cy="154" r="10" fill="#ffe2a0"/>
+    <!-- Häuser -->
+    <g fill="#39406d"><path d="M178 188 223 134 268 188v80h-90zM564 182 609 126 654 182v90h-90z"/></g>
+    <g fill="#a34a55"><path d="M268 202 313 146 358 202v70h-90zM654 200 699 144 744 200v80h-90z"/></g>
+    <g fill="#d9a07a"><path d="M340 214 385 158 430 214v60h-90zM474 208 519 152 564 208v64h-90z"/></g>
+    <use href="#h" x="178" y="188"/><use href="#h" x="564" y="182"/><use href="#h" x="268" y="202"/><use href="#h" x="654" y="200"/><use href="#h" x="340" y="214"/><use href="#h" x="474" y="208"/>
+    <use href="#w" x="198" y="194"/><use href="#w" x="232" y="194"/><use href="#w" x="288" y="208"/><use href="#w" x="322" y="208"/><use href="#w" x="362" y="218"/><use href="#w" x="394" y="218"/><use href="#w" x="496" y="212"/><use href="#w" x="528" y="212"/><use href="#w" x="584" y="190"/><use href="#w" x="618" y="190"/><use href="#w" x="674" y="206"/><use href="#w" x="708" y="206"/>
+    <!-- Tannen -->
+    <g fill="#1f4a46"><path d="M130 268 158 200 186 268zM138 236 158 184 178 236zM748 272 780 196 812 272zM757 236 780 178 803 236zM60 274 84 214 108 274z"/></g>
+    <path style="fill:var(--snow)" d="M0 262Q150 232 330 254T640 252 900 246V301H0z"/>
+  </svg>
+</header>
+
+<nav aria-label="Lieder"><ul class="toc" id="toc"></ul></nav>
+<div class="bar"><div>
+  <a href="#top">Alle Lieder</a>
+  <button id="print" hidden>Drucken</button>
+  <button id="smaller" aria-label="Text kleiner">A</button>
+  <button id="bigger" aria-label="Text grösser">A</button>
+</div></div>
+
+<!--
+  Neues Lied: einen <article>-Block kopieren und unten anfügen.
+  Jedes Lied braucht eine eigene id. Jede Strophe ist ein <li>, die Nummern
+  und das Verzeichnis oben entstehen automatisch.
+-->
+<main>
+
+<article id="waer-springt-so-duers-stedtli" lang="gsw">
+  <h2>Wär springt so dürs Stedtli</h2>
+  <ol>
+    <li>Wär springt so dur s Stedtli,<br>
+        wär mag das wol sii?<br>
+        He, d Hirte vom Fäld her<br>
+        gönd d Gasse durii.</li>
+    <li>Was wänd s ächt go gschaue,<br>
+        was händ s ächt vernaa?<br>
+        Si singed und jubled:<br>
+        De Heiland isch da!</li>
+    <li>En lieblichen Ängel,<br>
+        dä hät i der Nacht<br>
+        voll Freud die guet Botschaft<br>
+        de Hirte grad bracht.</li>
+    <li>Drum springed die Mane<br>
+        und jubled so froo.<br>
+        Mir singed mit ihne:<br>
+        De Heiland isch choo.</li>
+  </ol>
+</article>
+
+<article id="oh-du-froehliche">
+  <h2>Oh du fröhliche</h2>
+  <ol>
+    <li>Oh du fröhliche, oh du selige,<br>
+        gnadenbringende Weihnachtszeit!<br>
+        Welt ging verloren, Christ ist geboren.<br>
+        Freue, freue dich, oh Christenheit!</li>
+    <li>Oh du fröhliche, oh du selige,<br>
+        gnadenbringende Weihnachtszeit!<br>
+        Christ ist erschienen, uns zu versühnen;<br>
+        Freue, freue dich, oh Christenheit!</li>
+    <li>Oh du fröhliche, oh du selige,<br>
+        gnadenbringende Weihnachtszeit!<br>
+        Himmlische Heere jauchzen dir Ehre.<br>
+        Freue, freue dich, oh Christenheit!</li>
+  </ol>
+</article>
+
+<article id="stille-nacht">
+  <h2>Stille Nacht, heilige Nacht</h2>
+  <ol>
+    <li>Stille Nacht, heilige Nacht!<br>
+        Alles schläft, einsam wacht<br>
+        nur das traute hochheilige Paar.<br>
+        Holder Knabe in lockigem Haar,<br>
+        schlaf in himmlischer Ruh,<br>
+        schlaf in himmlischer Ruh!</li>
+    <li>Stille Nacht! Heilige Nacht!<br>
+        Gottes Sohn, oh, wie lacht<br>
+        Lieb aus deinem göttlichen Mund,<br>
+        da uns schlägt die rettende Stund.<br>
+        Christ, in deiner Geburt.<br>
+        Christ, in deiner Geburt.</li>
+    <li>Stille Nacht, heilige Nacht,<br>
+        Hirten erst kundgemacht!<br>
+        Durch der Engel Halleluja<br>
+        tönt es laut von fern und nah:<br>
+        Christ, der Retter ist da!<br>
+        Christ, der Retter ist da!</li>
+  </ol>
+</article>
+
+</main>
+<script>
+{
+  const $ = id => document.getElementById(id);
+
+  // Verzeichnis aus den Liedtiteln
+  for (const song of document.querySelectorAll('article')) {
+    const a = document.createElement('a');
+    a.href = '#' + song.id;
+    a.textContent = song.querySelector('h2').textContent;
+    if (song.lang) a.lang = song.lang;
+    const li = document.createElement('li');
+    li.append(a);
+    $('toc').append(li);
+  }
+
+  // Schriftgrösse, auf diesem Gerät gemerkt
+  const sizes = [.85, 1, 1.2, 1.4, 1.7];
+  let i = 1;
+  try { const s = sizes.indexOf(+localStorage.getItem('size')); if (s >= 0) i = s; } catch {}
+  const apply = () => {
+    document.documentElement.style.setProperty('--size', sizes[i]);
+    $('smaller').disabled = i === 0;
+    $('bigger').disabled = i === sizes.length - 1;
+  };
+  const step = d => {
+    // Die oberste sichtbare Strophe bleibt beim Vergrössern an ihrem Platz
+    const verse = scrollY > 0 && [...document.querySelectorAll('article h2, article li')]
+      .find(e => e.getBoundingClientRect().bottom > 80);
+    const before = verse && verse.getBoundingClientRect().top;
+    i = Math.min(sizes.length - 1, Math.max(0, i + d));
+    apply();
+    if (verse) scrollBy(0, verse.getBoundingClientRect().top - before);
+    try { localStorage.setItem('size', sizes[i]); } catch {}
+  };
+  $('smaller').onclick = () => step(-1);
+  $('bigger').onclick = () => step(1);
+  apply();
+
+  // In einem eingebetteten Fenster ist Drucken gesperrt
+  if (window.top === window) {
+    $('print').hidden = false;
+    $('print').onclick = () => print();
+  }
+}
+</script>
+</body>
+</html>
