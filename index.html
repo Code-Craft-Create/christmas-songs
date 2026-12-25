@@ -40,6 +40,10 @@ h2{font-size:clamp(28px,7.5vw,40px)}
 article ol{list-style:none;counter-reset:v;margin:22px 0 0;padding:0;display:grid;gap:1.4em 40px;font-size:calc(clamp(18px,5vw,22px)*var(--size))}
 article li{counter-increment:v;position:relative;padding-left:1.35em}
 article li::before{content:counter(v);position:absolute;left:0;color:var(--berry);font-weight:700}
+article li[data-part]{padding-left:0}
+article li[data-part]::before{content:attr(data-part);position:static}
+article p{margin:20px 0 0;font-size:16px}
+article p+p{margin-top:4px}
 article li span{display:block;text-wrap:balance;padding-left:1em;text-indent:-1em}
 @media(min-width:720px){article:not(.wide) ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
@@ -57,6 +61,8 @@ article li span{display:block;text-wrap:balance;padding-left:1em;text-indent:-1e
   article ol{font-size:13pt;line-height:1.35;margin-top:3mm;gap:4mm 5mm}
   article:not(.wide) ol{grid-template-columns:repeat(2,minmax(0,1fr))}
   article li{break-inside:avoid;padding-left:1.15em}
+  article p{font-size:10pt;margin-top:3mm}
+  article p+p{margin-top:0}
 }
 </style>
 </head>
@@ -100,6 +106,7 @@ article li span{display:block;text-wrap:balance;padding-left:1em;text-indent:-1e
   Jedes Lied braucht eine eigene id. Jede Strophe ist ein <li>, die Nummern
   und das Verzeichnis oben entstehen automatisch.
   Lieder mit langen Zeilen: class="wide" setzt die Strophen untereinander.
+  Vers/Refrain statt Nummer: <li data-part="Refrain">.
 -->
 <main>
 
@@ -198,6 +205,21 @@ article li span{display:block;text-wrap:balance;padding-left:1em;text-indent:-1e
         His pow’r and glory, evermore proclaim!<br>
         His pow’r and glory, evermore proclaim!</li>
   </ol>
+</article>
+
+<article id="dir-gebuehrt-die-ehre">
+  <h2>Dir gebührt die Ehre</h2>
+  <ol>
+    <li data-part="Vers">Dir gebührt die Ehre und Anbetung.<br>
+        Wir erheben unsre Hände,<br>
+        wir erheben deinen Nam’.</li>
+    <li data-part="Refrain">Denn du bist gross,<br>
+        du tust grosse Wunder, gross,<br>
+        niemand anders ist wie du,<br>
+        niemand anders ist wie du.</li>
+  </ol>
+  <p>Ablauf: 2× Vers, 2× Refrain, 2× Vers, 2× Refrain, Zwischenspiel, 2× Refrain, erste Zeile vom Refrain</p>
+  <p>Eva-Lena Hellmark, 1992. CCLI-Nr. 5608337</p>
 </article>
 
 </main>
