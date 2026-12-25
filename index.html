@@ -17,9 +17,10 @@ body{margin:0;background:var(--snow);color:var(--ink);font:17px/1.5 "Atkinson Hy
 h1,h2{font-family:Grandstander,"Trebuchet MS",sans-serif;font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
 a:focus-visible,button:focus-visible{outline:3px solid var(--berry);outline-offset:2px}
 
-header{background:linear-gradient(#1d2f5c,#5b5a92);color:#fff;text-align:center}
+header{background:linear-gradient(#1d2f5c,#5b5a92);color:#fff;text-align:center;overflow:hidden}
 h1{font-size:clamp(34px,9vw,52px);padding:28px 16px 0}
-header svg{display:block;width:100%;height:clamp(150px,30vw,300px)}
+/* Das Städtchen bleibt in der Mitte ganz sichtbar, Hügel und Schnee laufen seitlich weiter */
+header svg{--h:clamp(150px,30vw,300px);display:block;height:var(--h);width:calc(var(--h)*3);margin-left:calc(50% - var(--h)*1.5);overflow:visible}
 
 main,.toc{max-width:920px;margin:auto;padding-inline:16px}
 .toc{list-style:none;margin-block:8px 20px}
@@ -69,14 +70,18 @@ article li span{display:block;text-wrap:balance;padding-left:1em;text-indent:-1e
 <body id="top">
 <header>
   <h1>Weihnachtslieder</h1>
-  <svg viewBox="0 0 900 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <svg viewBox="0 0 900 300" aria-hidden="true">
     <defs>
       <g id="h"><path fill="#fff" d="M-8 0 45-58 98 0 90 7 45-42 0 7z"/></g>
       <path id="w" fill="#ffe2a0" d="M0 0h13v20H0z"/>
+      <g id="sky">
+        <g fill="#fff"><circle cx="232" cy="52" r="3"/><circle cx="318" cy="98" r="2"/><circle cx="352" cy="26" r="2.5"/><circle cx="548" cy="44" r="2"/><circle cx="610" cy="88" r="3"/><circle cx="690" cy="34" r="2.5"/><circle cx="120" cy="90" r="2.5"/><circle cx="60" cy="36" r="2"/><circle cx="790" cy="92" r="2.5"/><circle cx="850" cy="40" r="3"/></g>
+        <path fill="#8583b2" d="M-2 190H0C90 120 170 120 260 190S430 240 520 165 680 130 760 180 850 229 900 190H902V300H-2z"/>
+      </g>
+      <path id="snow" style="fill:var(--snow)" d="M-2 254H0C110 236 220 238 330 254S550 262 640 250 800 270 900 254H902V301H-2z"/>
     </defs>
-    <g fill="#fff"><circle cx="232" cy="52" r="3"/><circle cx="318" cy="98" r="2"/><circle cx="352" cy="26" r="2.5"/><circle cx="548" cy="44" r="2"/><circle cx="610" cy="88" r="3"/><circle cx="690" cy="34" r="2.5"/><circle cx="120" cy="90" r="2.5"/><circle cx="60" cy="36" r="2"/><circle cx="790" cy="92" r="2.5"/><circle cx="850" cy="40" r="3"/>
-      <path d="M590 22l5 13 13 5-13 5-5 13-5-13-13-5 13-5z"/></g>
-    <path fill="#8583b2" d="M0 215Q120 120 260 190T520 165 760 180 900 140V300H0z"/>
+    <use href="#sky"/><use href="#sky" x="-900"/><use href="#sky" x="900"/><use href="#sky" x="-1800"/><use href="#sky" x="1800"/><use href="#sky" x="-2700"/><use href="#sky" x="2700"/><use href="#sky" x="-3600"/><use href="#sky" x="3600"/>
+    <path fill="#fff" d="M590 22l5 13 13 5-13 5-5 13-5-13-13-5 13-5z"/>
     <!-- Kirche -->
     <path fill="#2a3158" d="M418 130h54v130h-54z"/><path fill="#202648" d="M453 130h19v130h-19z"/>
     <path fill="#b3203a" d="M410 132 445 38 480 132z"/><path fill="#8b172d" d="M445 38 480 132H456z"/>
@@ -89,7 +94,7 @@ article li span{display:block;text-wrap:balance;padding-left:1em;text-indent:-1e
     <use href="#w" x="198" y="194"/><use href="#w" x="232" y="194"/><use href="#w" x="288" y="208"/><use href="#w" x="322" y="208"/><use href="#w" x="362" y="218"/><use href="#w" x="394" y="218"/><use href="#w" x="496" y="212"/><use href="#w" x="528" y="212"/><use href="#w" x="584" y="190"/><use href="#w" x="618" y="190"/><use href="#w" x="674" y="206"/><use href="#w" x="708" y="206"/>
     <!-- Tannen -->
     <g fill="#1f4a46"><path d="M130 268 158 200 186 268zM138 236 158 184 178 236zM748 272 780 196 812 272zM757 236 780 178 803 236zM60 274 84 214 108 274z"/></g>
-    <path style="fill:var(--snow)" d="M0 262Q150 232 330 254T640 252 900 246V301H0z"/>
+    <use href="#snow"/><use href="#snow" x="-900"/><use href="#snow" x="900"/><use href="#snow" x="-1800"/><use href="#snow" x="1800"/><use href="#snow" x="-2700"/><use href="#snow" x="2700"/><use href="#snow" x="-3600"/><use href="#snow" x="3600"/>
   </svg>
 </header>
 
