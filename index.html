@@ -46,7 +46,11 @@ article li[data-part]::before{content:attr(data-part);position:static}
 article p{margin:20px 0 0;font-size:16px}
 article p+p{margin-top:4px}
 article li span{display:block;text-wrap:balance;padding-left:1em;text-indent:-1em}
-@media(min-width:720px){article:not(.wide) ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:720px){
+  article:not(.wide) ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+  article.flow ol{display:block;columns:2}
+  article.flow li{break-inside:avoid;margin-bottom:1.4em}
+}
 
 /* Druck: schwarz auf weiss, kein Lied wird über zwei Seiten getrennt */
 @media print{
@@ -61,6 +65,8 @@ article li span{display:block;text-wrap:balance;padding-left:1em;text-indent:-1e
   h2{font-size:18pt}
   article ol{font-size:13pt;line-height:1.35;margin-top:3mm;gap:4mm 5mm}
   article:not(.wide) ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+  article.flow ol{display:block;columns:2}
+  article.flow li{margin-bottom:4mm}
   article li{break-inside:avoid;padding-left:1.15em}
   article p{font-size:10pt;margin-top:3mm}
   article p+p{margin-top:0}
@@ -111,6 +117,7 @@ article li span{display:block;text-wrap:balance;padding-left:1em;text-indent:-1e
   Jedes Lied braucht eine eigene id. Jede Strophe ist ein <li>, die Nummern
   und das Verzeichnis oben entstehen automatisch.
   Lieder mit langen Zeilen: class="wide" setzt die Strophen untereinander.
+  Ungleich lange Teile: class="flow" füllt zuerst die linke, dann die rechte Spalte.
   Vers/Refrain statt Nummer: <li data-part="Refrain">.
 -->
 <main>
@@ -240,6 +247,54 @@ article li span{display:block;text-wrap:balance;padding-left:1em;text-indent:-1e
         dir wott i alli Ehr gä.</li>
     <li data-part="Pre-Chorus 2">Di z verehre wott i nid de Schteine la,<br>
         drum rüefen i zu dir grad so lut i cha.</li>
+  </ol>
+</article>
+
+<article id="mary-did-you-know" class="flow" lang="en">
+  <h2>Mary Did You Know</h2>
+  <ol>
+    <li data-part="Verse 1">Mary did you know<br>
+        That your baby boy<br>
+        Would one day walk on water<br>
+        Mary did you know<br>
+        That your baby boy<br>
+        Would save our sons and daughters<br>
+        Did you know<br>
+        That your baby boy<br>
+        Has come to make you new<br>
+        This Child that you delivered<br>
+        Will soon deliver you</li>
+    <li data-part="Verse 2">Mary did you know<br>
+        That your baby boy<br>
+        Would give sight to the blind man<br>
+        Mary did you know<br>
+        That your baby boy<br>
+        Would calm a storm with His hand<br>
+        Did you know<br>
+        That your baby boy<br>
+        Has walked where angels trod<br>
+        And when you kiss your little baby<br>
+        You’ve kissed the face of God<br>
+        Oh Mary did you know</li>
+    <li data-part="Interlude">Ooh Mary did you know ooh ooh</li>
+    <li data-part="Bridge">The blind will see<br>
+        The deaf will hear<br>
+        The dead will live again<br>
+        The lame will leap<br>
+        The dumb will speak<br>
+        The praises of the Lamb</li>
+    <li data-part="Verse 3">Oh Mary did you know<br>
+        That your baby boy<br>
+        Is Lord of all creation<br>
+        Mary did you know<br>
+        That your baby boy<br>
+        Will one day rule the nations<br>
+        Did you know<br>
+        That your baby boy<br>
+        Is heaven’s perfect Lamb<br>
+        And the sleeping Child you’re holding<br>
+        Is the great I Am<br>
+        Oh Mary oh</li>
   </ol>
 </article>
 
