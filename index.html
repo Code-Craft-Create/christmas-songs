@@ -40,7 +40,8 @@ h2{font-size:clamp(28px,7.5vw,40px)}
 article ol{list-style:none;counter-reset:v;margin:22px 0 0;padding:0;display:grid;gap:1.4em 40px;font-size:calc(clamp(18px,5vw,22px)*var(--size))}
 article li{counter-increment:v;position:relative;padding-left:1.35em}
 article li::before{content:counter(v);position:absolute;left:0;color:var(--berry);font-weight:700}
-@media(min-width:720px){article ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+article li span{display:block;text-wrap:balance;padding-left:1em;text-indent:-1em}
+@media(min-width:720px){article:not(.wide) ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* Druck: schwarz auf weiss, kein Lied wird über zwei Seiten getrennt */
 @media print{
@@ -53,7 +54,8 @@ article li::before{content:counter(v);position:absolute;left:0;color:var(--berry
   main{max-width:none;padding:0}
   article,article:last-child{padding:5mm 0;break-inside:avoid}
   h2{font-size:18pt}
-  article ol{font-size:13pt;line-height:1.35;margin-top:3mm;gap:4mm 5mm;grid-template-columns:repeat(2,minmax(0,1fr))}
+  article ol{font-size:13pt;line-height:1.35;margin-top:3mm;gap:4mm 5mm}
+  article:not(.wide) ol{grid-template-columns:repeat(2,minmax(0,1fr))}
   article li{break-inside:avoid;padding-left:1.15em}
 }
 </style>
@@ -97,6 +99,7 @@ article li::before{content:counter(v);position:absolute;left:0;color:var(--berry
   Neues Lied: einen <article>-Block kopieren und unten anfügen.
   Jedes Lied braucht eine eigene id. Jede Strophe ist ein <li>, die Nummern
   und das Verzeichnis oben entstehen automatisch.
+  Lieder mit langen Zeilen: class="wide" setzt die Strophen untereinander.
 -->
 <main>
 
@@ -164,6 +167,39 @@ article li::before{content:counter(v);position:absolute;left:0;color:var(--berry
   </ol>
 </article>
 
+<article id="o-holy-night" class="wide" lang="en">
+  <h2>O Holy Night</h2>
+  <ol>
+    <li>O holy night, the stars are brightly shining,<br>
+        It is the night of the dear Saviour’s birth;<br>
+        Long lay the world in sin and error pining,<br>
+        ’Till he appeared and the soul felt its worth.<br>
+        A thrill of hope the weary world rejoices,<br>
+        For yonder breaks a new and glorious morn;<br>
+        Fall on your knees, Oh hear the angel voices!<br>
+        O night divine! O night when Christ was born.<br>
+        O night, O holy night, O night divine.</li>
+    <li>Led by the light of Faith serenely beaming;<br>
+        With glowing hearts by his cradle we stand:<br>
+        So, led by light of a star sweetly gleaming,<br>
+        Here come the wise men from Orient land,<br>
+        The King of Kings lay thus in lowly manger,<br>
+        In all our trials born to be our friend;<br>
+        He knows our need, To our weakness no stranger!<br>
+        Behold your King! Before Him lowly bend!<br>
+        Behold your King! your King! before him bend!</li>
+    <li>Truly He taught us to love one another;<br>
+        His law is Love and His gospel is Peace;<br>
+        Chains shall he break, for the slave is our brother,<br>
+        And in his name all oppression shall cease,<br>
+        Sweet hymns of joy in grateful Chorus raise we;<br>
+        Let all within us praise his Holy name!<br>
+        Christ is the Lord, then ever! ever praise we!<br>
+        His pow’r and glory, evermore proclaim!<br>
+        His pow’r and glory, evermore proclaim!</li>
+  </ol>
+</article>
+
 </main>
 <script>
 {
@@ -178,6 +214,11 @@ article li::before{content:counter(v);position:absolute;left:0;color:var(--berry
     const li = document.createElement('li');
     li.append(a);
     $('toc').append(li);
+  }
+
+  // Jede Liedzeile als eigener Block, damit umgebrochene Zeilen eingerückt sind
+  for (const verse of document.querySelectorAll('article li')) {
+    verse.innerHTML = verse.innerHTML.split('<br>').map(l => `<span>${l.trim()}</span>`).join('');
   }
 
   // Schriftgrösse, auf diesem Gerät gemerkt
